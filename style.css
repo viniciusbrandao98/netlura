@@ -1,0 +1,407 @@
+/* Reset de margens e paddings para todos os elementos */
+* {
+    /* Remove margem externa */
+    margin: 0;
+    /* Remove preenchimento interno */
+    padding: 0;
+    /* Inclui bordas e paddings na largura/altura */
+    box-sizing: border-box;
+}
+
+/* Variáveis CSS para cores do tema Netflix */
+:root {
+    --netflix-red: #e50914;
+    /* Dark Mode (padrão) */
+    --netflix-dark: #141414;
+    --netflix-light-dark: #221f1f;
+    --text-primary: #ffffff;
+    --text-secondary: #808080;
+    --bg-primary: #141414;
+    --bg-secondary: #221f1f;
+    --bg-gradient-start: #141414;
+    --bg-gradient-end: #221f1f;
+    --figure-bg: rgba(255, 255, 255, 0.05);
+    --figcaption-bg: rgba(0, 0, 0, 0.7);
+}
+
+/* Light Mode */
+[data-theme="light"] {
+    --netflix-dark: #f5f5f5;
+    --netflix-light-dark: #e8e8e8;
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --bg-gradient-start: #ffffff;
+    --bg-gradient-end: #f0f0f0;
+    --figure-bg: rgba(0, 0, 0, 0.05);
+    --figcaption-bg: rgba(255, 255, 255, 0.9);
+}
+
+/* Define altura total e fonte para html e body */
+html,
+body {
+    /* Altura total da viewport */
+    height: 100%;
+    /* Família de fontes com fallbacks */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+
+/* Estilo do body: fundo gradiente, layout flexível, cor do texto */
+body {
+    /* Fundo com gradiente diagonal */
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    /* Altura mínima de 100% da viewport */
+    min-height: 100vh;
+    /* Layout flexível */
+    display: flex;
+    /* Direção da coluna */
+    flex-direction: column;
+    /* Cor do texto primária */
+    color: var(--text-primary);
+    /* Transição suave de cores */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    position: relative;
+}
+
+.back-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.back-link:hover,
+.back-link:focus {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    background: rgba(229, 9, 20, 0.2);
+    border: 2px solid var(--netflix-red);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.theme-toggle:hover {
+    background: rgba(229, 9, 20, 0.4);
+    transform: scale(1.1);
+}
+
+.theme-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--netflix-red);
+}
+
+.theme-toggle .icon {
+    font-size: 1.5rem;
+    position: absolute;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+[data-theme="dark"] .sun-icon {
+    opacity: 0;
+    pointer-events: none;
+}
+
+[data-theme="dark"] .moon-icon {
+    opacity: 1;
+}
+
+[data-theme="light"] .sun-icon {
+    opacity: 1;
+}
+
+[data-theme="light"] .moon-icon {
+    opacity: 0;
+    pointer-events: none;
+}
+
+main h1 {
+    /* Tamanho da fonte reduzido */
+    font-size: 2rem;
+    /* Peso da fonte */
+    font-weight: 700;
+    /* Espaçamento entre letras */
+    letter-spacing: 1px;
+    /* Transforma texto em maiúsculo */
+    text-transform: uppercase;
+    /* Margem inferior */
+    margin-bottom: 2rem;
+}
+
+/* Main Content */
+main {
+    /* Ocupa o espaço restante no flex */
+    flex: 1;
+    /* Layout flexível */
+    display: flex;
+    /* Direção da coluna */
+    flex-direction: column;
+    /* Centraliza horizontalmente */
+    align-items: center;
+    /* Centraliza verticalmente */
+    justify-content: center;
+    /* Espaçamento interno reduzido */
+    padding: 1rem;
+}
+
+/* Profiles Section */
+.profiles {
+    /* Largura máxima do container */
+    max-width: 1000px;
+    /* Largura total disponível */
+    width: 100%;
+}
+
+.profiles ul {
+    /* Layout em linha */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    /* Espaçamento entre itens */
+    gap: 1.0rem;
+    /* Remove marcador da lista */
+    list-style: none;
+    /* Remove padding e margem padrão */
+    padding: 0;
+    margin: 0;
+}
+
+.profile {
+    flex: 0 1 130px;
+    width: 130px;
+    min-width: 110px;
+    max-width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    outline: none;
+}
+
+/* Profile Card */
+.profile {
+    margin: 0;
+}
+
+.profile a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.profile a:hover,
+.profile a:focus {
+    border: 2px solid #ffffff;
+}
+
+.profile a:focus {
+    border-color: var(--netflix-red);
+}
+
+.profile a figure,
+.profile a figcaption {
+    border-radius: 8px;
+}
+
+
+/* Figure and Image */
+figure {
+    /* Posição relativa */
+    position: relative;
+    /* Raio da borda */
+    border-radius: 8px;
+    /* Oculta overflow */
+    overflow: hidden;
+    /* Fundo semi-transparente */
+    background: var(--figure-bg);
+    /* Sempre quadricula a figura */
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 80px;
+    max-height: 120px;
+}
+
+figure img {
+    /* Largura total */
+    width: 100%;
+    /* Ajusta imagem para cobrir sem distorcer */
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.3s ease;
+}
+
+
+.profile:hover figure img,
+.profile:focus figure img {
+    /* Aumenta brilho e saturação no hover/focus */
+    filter: brightness(1.2) saturate(1.1);
+}
+
+/* Figcaption */
+figcaption {
+    /* Espaçamento interno */
+    padding: 0.5rem;
+    /* Alinhamento central do texto */
+    text-align: center;
+    /* Tamanho da fonte */
+    font-size: 0.9rem;
+    /* Peso da fonte */
+    font-weight: 500;
+    /* Fundo semi-transparente */
+    background: var(--figcaption-bg);
+    /* Cor do texto */
+    color: var(--text-primary);
+    /* Transição suave no fundo */
+    transition: background 0.3s ease;
+    /* Raio da borda */
+    border-radius: 8px;
+    /* Margem superior */
+    margin-top: 0.5rem;
+}
+
+.profile:hover figcaption,
+.profile:focus figcaption {
+    /* Fundo vermelho no hover/focus */
+    background: var(--netflix-red);
+    /* Peso da fonte aumentado */
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    main h1 {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .profiles ul {
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 0 1rem;
+    }
+
+    .profile {
+        flex: 1 1 40%;
+        min-width: 120px;
+        max-width: 140px;
+    }
+
+    figure {
+        height: 80px;
+    }
+
+    figcaption {
+        font-size: 0.75rem;
+        padding: 0.25rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    main h1 {
+        font-size: 1.6rem;
+    }
+
+    .profiles ul {
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .profile {
+        flex: 1 1 calc(50% - 1rem);
+        min-width: 140px;
+        max-width: 180px;
+    }
+
+    figure {
+        height: 90px;
+    }
+
+    figcaption {
+        font-size: 0.8rem;
+        padding: 0.3rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .profiles ul {
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .profile {
+        flex: 1 1 calc(33.333% - 1.5rem);
+        min-width: 160px;
+        max-width: 200px;
+    }
+
+    figure {
+        height: 130px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        /* Padding reduzido */
+        padding: 0.5rem;
+    }
+    
+
+    main {
+        /* Padding reduzido */
+        padding: 0.5rem;
+    }
+
+    main h1 {
+        /* Tamanho da fonte reduzido */
+        font-size: 1.2rem;
+        /* Margem inferior reduzida */
+        margin-bottom: 1rem;
+    }
+
+    .profiles ul {
+        justify-content: space-around;
+        gap: 0.8rem;
+        max-width: 100%;
+    }
+
+    figure {
+        /* Altura reduzida */
+        height: 70px;
+    }
+
+    figcaption {
+        /* Padding reduzido */
+        padding: 0.3rem;
+        /* Tamanho da fonte reduzido */
+        font-size: 0.7rem;
+    }
+}
